@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skill-lint"
+version = "0.1.0"
+description = "Lint SKILL.md frontmatter: the catalog only shows name and description, so a bad one makes the skill invisible."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "LvHR520" }]
+keywords = ["skills", "lint", "agent", "SKILL.md", "dsh"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/LvHR520/skill-lint"
+
+[project.scripts]
+skill-lint = "skill_lint.cli:main"
+
+[tool.setuptools]
+packages = ["skill_lint"]
