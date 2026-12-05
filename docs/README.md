@@ -1,9 +1,10 @@
-演示物料放这里。
+# docs
 
-必做：
-- docs/demo.gif  —— README 首屏用，没有它按规则 8 不算发布完成
-- 录制脚本放 marketing/，不要放进仓库
+`demo.gif` 由真实终端输出渲染，不是录屏：
 
-录制建议：
-- 只录目标窗口，别录整个桌面（桌面文件名可能含真实姓名、学号）
-- 分辨率 800px 宽，帧率 10，控制在 3 MB 以内
+```powershell
+python _factory\term2gif.py --out skill-lint\docs\demo.gif --title "skill-lint" `
+  --display "skill-lint check examples" --cwd skill-lint -- python -m skill_lint check examples
+```
+
+改过 CLI 输出格式就重新生成一次，然后自己看一眼最后一帧（中文缺字形会显示成方框）。
