@@ -391,7 +391,10 @@ if ($CheckRemote -and $Kind -eq 'project') {
     Test-Warn 'remote' 'Release 资产' '没有 origin 远端'
   }
   else {
-    $json = $null
+    # 注意：不要叫 $json —— 它和上面的 -Json 开关是同一个变量（PowerShell 不区分大小写），
+    # 赋值会抛「Cannot convert String to SwitchParameter」并被下面的 catch 吞掉，
+    # 结果是刚发布的仓库被误判成「没有 Release」。
+    $releaseJson = $null
     $ghError = ''
     # 不用 gh release view：它按「当前目录」找仓库，换个目录调用就返回
     # "not a git repository"；它的 stderr 在本机还会被 PowerShell 包装成参数绑定
@@ -403,14 +406,14 @@ if ($CheckRemote -and $Kind -eq 'project') {
       $ghError = '认不出 GitHub 仓库地址：' + $remoteUrl
     }
     else {
-      try { $json = (& $GhPath api "repos/$slug/releases/latest" 2>$null) } catch { $ghError = $_.Exception.Message; $json = $null }
+      try { $releaseJson = (& $GhPath api "repos/$slug/releases/latest" 2>$null) } catch { $ghError = $_.Exception.Message; $releaseJson = $null }
     }
-    if ($LASTEXITCODE -ne 0 -or -not $json) {
+    if ($LASTEXITCODE -ne 0 -or -not $releaseJson) {
       Test-Fail 'remote' 'Release 资产' ('仓库没有 Release（或 gh 未登录）' + $(if ($ghError) { '：' + $ghError } else { '' }))
     }
     else {
       try {
-        $rel = $json | ConvertFrom-Json
+        $rel = $releaseJson | ConvertFrom-Json
         if ($rel.PSObject.Properties.Name -notcontains 'assets') {
           Test-Warn 'remote' 'Release 资产' '查不到 Release 信息'
         }
