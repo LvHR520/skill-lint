@@ -1,5 +1,7 @@
 # skill-lint
 
+**English:** `skill-lint` checks the frontmatter of `SKILL.md` files: the catalog only shows `name` and `description`, so a broken one makes the skill invisible.
+
 > 模型在决定加载哪个技能时，只看得到 `name` 和 `description` 两行。正文写得再好，这两行写歪了，技能就等于不存在。这个工具专查这两行。
 
 ![skill-lint 演示](docs/demo.gif)
